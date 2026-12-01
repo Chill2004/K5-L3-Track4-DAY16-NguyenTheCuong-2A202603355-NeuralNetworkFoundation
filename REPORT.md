@@ -4,7 +4,7 @@
 
 ## 0. Kết quả
 
-Bản đã lưu đạt **92,14% val** với `seed_offset=0`. Nhật ký có **36 lượt**: 35 lượt ban đầu (gồm một lượt `final` chạy nhầm cấu hình C) và lượt `final` chạy lại với cấu hình I.
+Bản đã lưu đạt **92,14% val** với `seed_offset=0`. Nhật ký có **36 lượt**: 35 lượt ban đầu (gồm một lượt `final` chạy nhầm cấu hình C) và lượt `final` chạy lại với cấu hình I. `submission/predictions.csv` (12 630 dự đoán trên `test_images.npz`) được sinh từ chính `model.pt` này.
 
 ## 1. Vì sao A học kém?
 
@@ -84,7 +84,7 @@ Hai lớp yếu có hai kiểu lỗi khác nhau:
 
 ## 4. Điều mình chưa chắc
 
-Chênh lệch 0,23 điểm giữa dropout 0,4 và 0,5 có thể phụ thuộc vào seed. Val cho biết kết quả trên split này. Mình chưa biết thứ hạng đó có giữ trên test hay với các seed khác.
+Ô xổ số seed cho thấy cấu hình C chỉ đổi seed đã dao động **90,90–91,29%** (rộng 0,39 điểm). Vì vậy chênh lệch 0,23 điểm giữa dropout 0,4 và 0,5 nằm trong mức nhiễu theo seed, và mình chưa chắc 0,5 thật sự tốt hơn 0,4. Mức tăng của dropout so với C (+0,95 điểm) lớn hơn khoảng seed, nên đáng tin hơn. Val cho biết kết quả trên split này. Mình chưa biết thứ hạng đó có giữ trên test hay với các seed khác.
 
 Val được chia theo khối 30 ảnh liên tiếp của cùng một biển thật, nên 30 ảnh val của lớp 40 có thể chỉ là **một biển duy nhất**. Recall 0,03 có thể phản ánh điều kiện chụp của biển đó (tối, mờ, nghiêng) nhiều hơn là độ khó của cả lớp. Mình chưa xem trực tiếp các ảnh này để kiểm chứng.
 
